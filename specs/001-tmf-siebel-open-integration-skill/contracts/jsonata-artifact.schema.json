@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Siebel Open Integration JSONata Artifact",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "direction",
+    "usageContext",
+    "expression",
+    "reviewStatus"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "direction": {
+      "type": "string",
+      "enum": ["tmf-to-siebel-request", "siebel-to-tmf-response", "siebel-to-tmf-event", "error-mapping"]
+    },
+    "usageContext": { "type": "string" },
+    "expression": { "type": "string" },
+    "inputExample": { "type": "object" },
+    "outputExample": { "type": "object" },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": ["not-validated", "syntax-validated", "sample-tested", "failed"]
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["ready-for-review", "approved", "rejected", "revised-after-review", "generated-without-review-by-policy"]
+    }
+  }
+}
+

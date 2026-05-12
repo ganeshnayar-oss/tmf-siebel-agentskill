@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TMF Siebel Knowledge Model Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "integrationDirection",
+    "sourcePhrasePatterns",
+    "structuredIntent",
+    "approvalStatus",
+    "reviewStatus"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "integrationDirection": {
+      "type": "string",
+      "enum": ["inbound-api", "outbound-event", "both"]
+    },
+    "sourcePhrasePatterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "structuredIntent": { "type": "object" },
+    "tmfApi": { "type": "string" },
+    "tmfVersion": { "type": "string" },
+    "tmfResources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tmfEvents": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "siebelCapabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mappingPatterns": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "extensionPatterns": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "confidenceGuidance": { "type": "string" },
+    "approvalStatus": {
+      "type": "string",
+      "enum": ["proposed", "approved", "rejected", "deprecated"]
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["ready-for-review", "approved", "rejected", "revised-after-review", "generated-without-review-by-policy"]
+    },
+    "version": { "type": "string" },
+    "versionHistory": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}
+

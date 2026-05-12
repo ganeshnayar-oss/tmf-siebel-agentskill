@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Review Policy",
+  "type": "object",
+  "required": ["defaultReviewEnabled", "highImpactReviewRequired"],
+  "properties": {
+    "defaultReviewEnabled": { "type": "boolean", "const": true },
+    "highImpactReviewRequired": { "type": "boolean", "const": true },
+    "allowLowRiskReviewBypass": { "type": "boolean" },
+    "authorizedOverrideRoles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "highImpactArtifactTypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "tmf-schema-extension",
+          "siebel-api-selection",
+          "jsonata-expression",
+          "mapping-specification",
+          "knowledge-model-update",
+          "security-sensitive-field",
+          "non-standard-pattern"
+        ]
+      }
+    }
+  }
+}
+
